@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎓 2026 경기북부 직업교육 통합 관리 솔루션 (실시간 공유)</title>
+    <script>
+        // Korea Standard Time: remove the 2026 year-end theme automatically in January.
+        try {
+            const dateParts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit'
+            }).formatToParts(new Date());
+            const year = dateParts.find(part => part.type === 'year')?.value;
+            const month = dateParts.find(part => part.type === 'month')?.value;
+            if (year === '2026' && month === '12') {
+                document.documentElement.classList.add('christmas-theme');
+            }
+        } catch (_) { /* Keep the standard theme if date formatting is unavailable. */ }
+    </script>
     <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 .integration-guide-list {
@@ -1709,6 +1722,89 @@ body { background: radial-gradient(circle at 10% 0%, #E7F2FA 0, #F4F8FB 30rem, #
     .course-board { grid-template-columns: 1fr 1fr; gap: 8px; }
     .ext-sys-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ===== 2026 연말 시즌 테마: 실적/기능과 분리, 12월에만 활성화 ===== */
+.holiday-subtitle { display: none; }
+@media (min-width: 1150px) {
+    .kpi-summary { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+}
+html.christmas-theme body {
+    background: radial-gradient(ellipse at 12% 0%, #E8EEE5 0, transparent 34rem),
+                radial-gradient(ellipse at 95% 4%, #F5E8DC 0, transparent 32rem), #F8F6F1;
+}
+.christmas-theme .header {
+    background: radial-gradient(ellipse at 88% -12%, rgba(214,174,105,.35), transparent 44%),
+                radial-gradient(ellipse at 5% 115%, #6F3544 0, transparent 48%),
+                linear-gradient(115deg, #183D33 0%, #245744 57%, #344B38 100%);
+    border: 1px solid rgba(217,183,123,.52);
+    box-shadow: 0 17px 36px rgba(44,60,48,.21), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.christmas-theme .header::before {
+    inset: 0; width: auto; height: auto;
+    background-image: radial-gradient(circle, rgba(255,255,255,.62) 1px, transparent 1.9px),
+                      radial-gradient(circle, rgba(250,222,158,.55) 1.5px, transparent 2.7px),
+                      radial-gradient(circle, rgba(255,255,255,.44) 2px, transparent 3px);
+    background-size: 46px 43px, 97px 76px, 131px 112px;
+    background-position: 13px 17px, 40px 3px, 2px 62px;
+    opacity: .49;
+}
+.christmas-theme .header::after {
+    inset: 0 0 auto; height: 6px;
+    background: linear-gradient(90deg, transparent 3%, #D4AE6C 22%, #F4DEAB 50%, #D4AE6C 78%, transparent 97%);
+    opacity: .9;
+}
+.christmas-theme .header h1 {
+    color: #FFF9EB; -webkit-text-fill-color: #FFF9EB; background: none;
+    line-height: 1.24; letter-spacing: -.035em; margin-bottom: 7px;
+    filter: none; text-shadow: 0 2px 12px rgba(0,0,0,.22);
+}
+.christmas-theme .standard-subtitle { display: none; }
+.christmas-theme .holiday-subtitle { display: inline; }
+.christmas-theme .header .subtitle { color: #F4E0B9; letter-spacing: .15px; }
+.christmas-theme .header-external {
+    background: rgba(255,250,236,.13); border-color: rgba(237,213,163,.38);
+    box-shadow: 0 10px 20px rgba(17,42,33,.18); border-radius: 15px;
+}
+.christmas-theme .header-external a, .christmas-theme .header-external button {
+    color: #294D3D !important; background-color: #FFFCF5 !important; border-color: #EDE4D2 !important;
+}
+.christmas-theme .header-external a:hover, .christmas-theme .header-external button:hover {
+    background-color: #F9EBC9 !important; border-color: #DDBE82 !important;
+}
+.christmas-theme .sync-status {
+    background: rgba(255,255,255,.12); border-color: rgba(244,224,185,.33); box-shadow: none;
+}
+.christmas-theme .sync-status.online { background: rgba(55,165,112,.32); border-color: rgba(169,236,199,.55); }
+.christmas-theme .sync-status.offline { background: rgba(185,28,28,.47); border-color: rgba(254,202,202,.64); }
+.christmas-theme .tab-navigation {
+    background: #F1F0E7; border-color: #D9DED2; box-shadow: 0 7px 18px rgba(45,61,50,.07);
+}
+.christmas-theme .tab-btn { color: #526253; }
+.christmas-theme .tab-btn:hover { background: #E5EADD; color: #274E3A; box-shadow: none; }
+.christmas-theme .tab-btn.active {
+    background: linear-gradient(110deg, #28523D, #356B4C); color: white;
+    box-shadow: 0 6px 15px rgba(42,80,57,.23);
+}
+.christmas-theme .kpi-card { background: #FFFEFC; box-shadow: 0 6px 18px rgba(49,65,49,.07); }
+.christmas-theme .kpi-label { color: #4C5C54; }
+.christmas-theme .kpi-sublabel { color: #647369; }
+.christmas-theme .mobile-tab-btn.active { color: #28523D; background: #E6EDE2; }
+@media (min-width: 769px) {
+    .christmas-theme .header { padding: 26px 30px; }
+    .christmas-theme .header-layout { align-items: center; gap: 26px; }
+    .christmas-theme .header-center { align-items: flex-start; text-align: left; min-width: 0; padding: 6px 0; }
+    .christmas-theme .header h1 { font-size: clamp(1.7rem, 2.85vw, 2.4rem); word-break: keep-all; }
+    .christmas-theme .header-status { justify-content: flex-start; }
+}
+@media (max-width: 768px) {
+    .christmas-theme .header { padding: 24px 13px 17px; }
+    .christmas-theme .header h1 { font-size: clamp(1.05rem, 4.7vw, 1.48rem); word-break: keep-all; }
+    .christmas-theme .header-status { gap: 6px; margin-top: 12px; }
+    .christmas-theme .sync-status { font-size: .72em; padding: 5px 9px; }
+}
+@media print {
+    .christmas-theme body { background: white; }
+}
     </style>
 </head>
 <body>
@@ -1719,7 +1815,7 @@ body { background: radial-gradient(circle at 10% 0%, #E7F2FA 0, #F4F8FB 30rem, #
                 <!-- 중앙: 제목 + subtitle + 상태 정보 -->
                 <div class="header-center">
                     <h1>🎓 2026 경기북부 직업교육 통합 관리 솔루션</h1>
-                    <p class="subtitle">실시간 공유 대시보드 · 2026년 경기북부 직업교육</p>
+                    <p class="subtitle"><span class="standard-subtitle">실시간 공유 대시보드 · 2026년 경기북부 직업교육</span><span class="holiday-subtitle">🎄 2026 연말 성과관리 · 실시간 공유 대시보드</span></p>
                     <!-- 상태 정보 -->
                     <div class="header-status">
                         <div class="sync-status" id="sync-status">
